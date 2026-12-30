@@ -1,0 +1,31 @@
+{
+  "name": "nope-rope",
+  "version": "0.1.0",
+  "description": "A co-op game for the browser about snakes sneaking out of their vivariums.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "vite build",
+    "start": "node src/server/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@fontsource/bagel-fat-one": "*",
+    "@fontsource/rubik": "*",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Nope Rope</title>
+    <meta name="description" content="A co-op game for one to six snakes. Slip out of your tanks, pull the bolt, and be gone before Keith notices you aren’t a draught excluder." />
+    <meta name="theme-color" content="#12261d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="The game"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <main id="title">
+      <div class="pitch">
+        <h1>Nope Rope</h1>
+        <p>You’re a snake. So are your friends. Keith would like you all back in your tanks.</p>
+      </div>
+      <form id="sign-on" class="sheet" autocomplete="off">
+        <label class="field"><span>Your name</span><input id="name" maxlength="14" spellcheck="false" autocapitalize="words" enterkeyhint="done" placeholder="Noodle" /></label>
+        <fieldset id="skins"><legend>Your skin</legend></fieldset>
+        <button id="create" class="main" type="submit" value="create">Start a nest</button>
+        <div class="join">
+          <label class="field"><span>Or join with a code</span><input id="code" class="code" maxlength="4" spellcheck="false" autocapitalize="characters" autocorrect="off" enterkeyhint="go" placeholder="BXKT" /></label>
+          <button id="join" type="submit" value="join">Join</button>
+        </div>
+        <p id="error" role="alert"></p>
+      </form>
+    </main>
+
+    <div id="hud" hidden>
+      <section id="job">
+        <div id="strip" role="timer"><b id="clock"></b><span id="cells"></span></div>
+        <ul id="tasks"></ul>
+      </section>
+      <div id="corner">
+        <button id="menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+        <button id="mute" type="button"></button>
+        <ul id="crew"></ul>
+      </div>
+      <div id="eye" hidden><svg viewBox="0 0 64 40"><path class="lid" d="M3 20C14 3 50 3 61 20 50 37 14 37 3 20Z" /><circle class="iris" cx="32" cy="20" r="11" /><circle class="pupil" cx="32" cy="20" r="5" /></svg><i><b></b></i></div>
+      <ul id="feed" aria-live="polite"></ul>
+      <div id="talk"><p id="hint"></p><p id="offer"></p></div>
+      <div id="puff"><i></i></div>
+      <div id="stick"><i></i></div>
+      <div id="pads">
+        <button type="button" data-tap="hiss" class="small">Hiss</button>
+        <button type="button" id="say" class="small">Say</button>
+        <button type="button" data-tap="gulp" class="small" id="pad-gulp">Gulp</button>
+        <button type="button" data-hold="stiff">Stiff</button>
+        <button type="button" data-hold="rear">Up</button>
+        <button type="button" data-tap="tail">Tail</button>
+        <button type="button" data-tap="lunge">Lunge</button>
+        <button type="button" data-tap="mouth" class="big">Bite</button>
+      </div>
+      <div id="shouts" hidden></div>
+    </div>
+
+    <section id="panel" class="sheet" hidden></section>
+    <section id="results" class="sheet" hidden></section>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
