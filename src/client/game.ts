@@ -632,8 +632,11 @@ export class Game {
     let x = v3.x, y = v3.y
     if (behind) { x = -x * 9; y = -y }
     const edge = this.camera.aspect < 1 ? 0.8 : 0.9
-    if (clamp) { x = Math.max(-edge, Math.min(edge, x)); y = Math.max(-0.35, Math.min(0.62, y)) } else if (Math.abs(x) > 1.1 || Math.abs(y) > 1.1) return false
-    el.style.transform = `translate(-50%, -100%) translate(${((x + 1) / 2 * window.innerWidth).toFixed(1)}px, ${((1 - y) / 2 * window.innerHeight).toFixed(1)}px)`
+    if (clamp) { x = Math.max(-edge, Math.min(edge, x)); y = Math.max(-0.35, Math.min(this.camera.aspect < 1 ? 0.44 : 0.62, y)) } else if (Math.abs(x) > 1.1 || Math.abs(y) > 1.1) return false
+    let px = (x + 1) / 2 * window.innerWidth
+    // Whole words on the screen, even at its edge
+    if (clamp) { const half = el.offsetWidth / 2 + 10; px = Math.max(half, Math.min(window.innerWidth - half, px)) }
+    el.style.transform = `translate(-50%, -100%) translate(${px.toFixed(1)}px, ${((1 - y) / 2 * window.innerHeight).toFixed(1)}px)`
     return true
   }
 

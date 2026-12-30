@@ -168,6 +168,7 @@ let awake: WakeLockSentinel | null = null
 controls.onPlaying = (playing) => {
   $('panel').hidden = playing || !room || room.phase === 'results'
   $('shouts').hidden = true
+  $('hud').classList.toggle('idle', !playing)
   if (!playing) drawPanel()
   // Phones dim a screen nobody has tapped for a while
   if (playing && 'wakeLock' in navigator) navigator.wakeLock.request('screen').then((lock) => { void awake?.release(); awake = lock }).catch(() => {})
@@ -391,7 +392,7 @@ function drawResults() {
     el('ul', { className: 'tally' },
       el('li', {}, 'Out', el('b', { textContent: names.length ? names.join(', ') : 'nobody' })),
       el('li', {}, 'Snacks', el('b', { textContent: r.snacks >= r.goal ? `${r.snacks}, bonus earned` : `${r.snacks} of the ${r.goal} for a bonus` })),
-      ...(r.passed ? [el('li', {}, 'Skins to shed', el('b', { textContent: `${r.sheds} each for everyone who got out` }))] : [])),
+      ...(r.passed ? [el('li', {}, 'Skins to shed', el('b', { textContent: r.out.length > 1 ? `${r.sheds} each` : String(r.sheds) }))] : [])),
     ...(r.awards.length ? [el('ul', { className: 'awards' }, ...r.awards.map((a) => el('li', {}, el('b', { textContent: a.title }), `: ${nameOf(a.who)}, ${a.detail}`)))] : []),
     ...(picker ? [picker] : []),
     isHost() ? next : el('p', { textContent: `Waiting for ${nameOf(room.host)}.` }),

@@ -686,10 +686,11 @@ export class Sim {
       for (let i = 0; i < p.snake.n; i++) if (p.snake.p[i * 3 + 1]! < 0.16 && Math.hypot(p.snake.p[i * 3]! - plate[0], p.snake.p[i * 3 + 2]! - plate[2]) < 0.19) return true
       return false
     }
+    // Bodies push each other a little way apart, and a spark can jump that
     const touching = (a: Player, b: Player) => {
       if ([a.mouth, a.tail].some((g) => g?.[0] === SNAKE && g[1] === b.id) || [b.mouth, b.tail].some((g) => g?.[0] === SNAKE && g[1] === a.id)) return true
       for (let i = 0; i < a.snake.n; i++) for (let j = 0; j < b.snake.n; j++) {
-        if (Math.hypot(a.snake.p[i * 3]! - b.snake.p[j * 3]!, a.snake.p[i * 3 + 1]! - b.snake.p[j * 3 + 1]!, a.snake.p[i * 3 + 2]! - b.snake.p[j * 3 + 2]!) < 0.15) return true
+        if (Math.hypot(a.snake.p[i * 3]! - b.snake.p[j * 3]!, a.snake.p[i * 3 + 1]! - b.snake.p[j * 3 + 1]!, a.snake.p[i * 3 + 2]! - b.snake.p[j * 3 + 2]!) < 0.22) return true
       }
       return false
     }

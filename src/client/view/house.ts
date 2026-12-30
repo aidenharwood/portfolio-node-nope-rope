@@ -131,8 +131,8 @@ export function buildHouse(house: House): HouseView {
       bits.push({ s: 'ball', x: width - 0.11, y: 1, z: s * 0.05, w: 0.05, h: 0.05, d: 0.05, c: '#e8c35a' }, { s: 'post', x: width - 0.16, y: 1, z: s * 0.09, w: 0.035, h: 0.15, d: 0.035, axis: 'x', c: '#e8c35a' })
     }
     if (front) bits.push(
-      { s: 'post', x: 0.82, y: 0.2, z: 0.06, w: 0.045, h: 0.3, d: 0.045, axis: 'x', c: '#b9c3c4' }, { s: 'ball', x: 0.82, y: 0.2, z: 0.12, w: 0.07, h: 0.07, d: 0.07, c: '#ff5a3c' },
-      { s: 'box', x: 0.12, y: 0.95, z: 0.04, w: 0.1, h: 0.16, d: 0.04, c: '#e8c35a', soft: 0.02 }, { s: 'post', x: 0.12, y: 0.95, z: 0.062, w: 0.03, h: 0.012, d: 0.03, axis: 'z', c: '#2a1a10' })
+      { s: 'post', x: 0.82, y: 0.2, z: -0.06, w: 0.045, h: 0.3, d: 0.045, axis: 'x', c: '#b9c3c4' }, { s: 'ball', x: 0.82, y: 0.2, z: -0.12, w: 0.07, h: 0.07, d: 0.07, c: '#ff5a3c' },
+      { s: 'box', x: 0.12, y: 0.95, z: -0.04, w: 0.1, h: 0.16, d: 0.04, c: '#e8c35a', soft: 0.02 }, { s: 'post', x: 0.12, y: 0.95, z: -0.062, w: 0.03, h: 0.012, d: 0.03, axis: 'z', c: '#2a1a10' })
     const g = mergeGeometries(bits.map(shape))!
     own.push(g)
     const mesh = new THREE.Mesh(g, painted)

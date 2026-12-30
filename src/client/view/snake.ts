@@ -47,7 +47,7 @@ export class SnakeView {
     this.jaw.add(chin)
     this.jaw.position.set(0, -0.022, 0.03)
     chin.position.z = -0.03
-    const pupil = new THREE.SphereGeometry(0.0155, 10, 8), black = new THREE.MeshBasicMaterial({ color: '#15101a' })
+    const pupil = new THREE.SphereGeometry(0.0175, 12, 10), black = new THREE.MeshBasicMaterial({ color: '#15101a' })
     for (const s of [-1, 1]) { const p = new THREE.Mesh(pupil, black); p.userData.side = s; this.pupils.push(p); this.head.add(p) }
     const fork = new Kit().box(0.009, 0.004, 0.1, 0, 0, -0.05, '#ff3f6e', 0)
     for (const s of [-1, 1]) fork.box(0.006, 0.004, 0.045, s * 0.011, 0, -0.115, '#ff3f6e', 0, { ry: -s * 0.5 })
@@ -72,7 +72,7 @@ export class SnakeView {
     g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(verts * 3), 3).setUsage(THREE.DynamicDrawUsage))
     const uv = new Float32Array(verts * 2), index: number[] = []
     for (let r = 0; r <= rings; r++) for (let s = 0; s <= SIDES; s++) { uv[(r * (SIDES + 1) + s) * 2] = r / PER_LINK * 0.1 / 0.62; uv[(r * (SIDES + 1) + s) * 2 + 1] = s / SIDES }
-    for (let r = 0; r < rings; r++) for (let s = 0; s < SIDES; s++) { const i = r * (SIDES + 1) + s, j = i + SIDES + 1; index.push(i, i + 1, j, i + 1, j + 1, j) }
+    for (let r = 0; r < rings; r++) for (let s = 0; s < SIDES; s++) { const i = r * (SIDES + 1) + s, j = i + SIDES + 1; index.push(i, j, i + 1, i + 1, j, j + 1) }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
     g.setIndex(index)
   }
@@ -156,7 +156,7 @@ export class SnakeView {
     if (this.blink < 0) this.blink = 1.5 + Math.random() * 4
     for (const p2 of this.pupils) {
       const s = p2.userData.side as number
-      p2.position.set(s * 0.058 + this.wobble.x, 0.058 + this.wobble.y, -0.0625)
+      p2.position.set(s * 0.056 + this.wobble.x, 0.058 + this.wobble.y, -0.066 + this.wobble.lengthSq() * 14)
       p2.scale.set(1, this.blink < 0.12 ? 0.15 : 1, 0.75)
     }
     this.zapped = Math.max(0, this.zapped - dt)

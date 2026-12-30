@@ -75,6 +75,23 @@ test('two snakes touching join the wires, and neither enjoys it', () => {
   sim.dispose()
 })
 
+test('the wires work for any size of crew, once everyone has settled down', () => {
+  for (const size of [1, 2, 3, 6]) {
+    const { sim, crew } = quiet(3, size), [p0, p1] = sim.plates as [Vec, Vec]
+    letOut(sim)
+    lay(crew[0]!, p0[0], 0, p0[2], -1, 0)
+    if (size > 1) lay(crew[1]!, p1[0], 0, p1[2] - 0.1, 1, 0)
+    // Lying next to each other for a while first
+    const wires = sim.plates
+    sim.plates = [[0, -9, 0], [0, -9, 0]]
+    for (let i = 0; i < 90; i++) sim.step()
+    sim.plates = wires
+    for (let i = 0; i < 60; i++) sim.step()
+    assert.ok(sim.dark, `not with ${size}`)
+    sim.dispose()
+  }
+})
+
 test('swallowing takes a thing out of the world, coughing puts it back, and getting caught costs you the lot', () => {
   const { sim, crew: [p] } = quiet()
   letOut(sim)
