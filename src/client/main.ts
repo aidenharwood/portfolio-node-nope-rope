@@ -41,7 +41,11 @@ let results: Results | null = null
 let micProblem = ''
 let copied = false
 
-const setTouch = (touch: boolean) => { document.body.classList.toggle('touch', touch); if (room && !$('panel').hidden) drawPanel() }
+const setTouch = (touch: boolean) => {
+  document.body.classList.toggle('touch', touch)
+  // Not until the finger is up again, or the button under it would be gone before it was pressed
+  setTimeout(() => { if (room && !$('panel').hidden) drawPanel() }, 400)
+}
 controls.onTouchMode = setTouch
 setTouch(controls.touch)
 // Safari's own pinch would zoom the page out from under somebody's thumbs

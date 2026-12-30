@@ -565,7 +565,8 @@ export class Game {
     const at = v3.set(s[0]! * 0.55 + s[6]! * 0.45, s[1]! * 0.55 + s[7]! * 0.45 + 0.16, s[2]! * 0.55 + s[8]! * 0.45)
     if (this.eye.distanceTo(at) > 3) this.eye.copy(at)
     this.eye.lerp(at, Math.min(1, dt * 16))
-    const yaw = controls.yaw, pitch = controls.pitch
+    // The head goes all the way up; the camera only some of it, or it would be looking at the undersides of tables
+    const yaw = controls.yaw, pitch = controls.pitch > 0 ? controls.pitch * 0.42 : controls.pitch
     const inside = this.room?.phase === 'night' && !this.isOpen(this.me)
     const far = inside ? 0.75 : this.mode === HELD ? 2 : 1.28 + (this.snake.n - 22) * 0.02
     const c = Math.cos(pitch), dx = Math.sin(yaw) * c, dy = -Math.sin(pitch), dz = Math.cos(yaw) * c

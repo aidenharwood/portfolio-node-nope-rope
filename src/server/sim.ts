@@ -714,7 +714,7 @@ export class Sim {
     for (const t of this.things.values()) {
       if (t.kind !== 'key') continue
       const at = t.body.translation()
-      if (Math.hypot(at.x - x, at.y - y, at.z - z) > 0.36) continue
+      if (Math.hypot(at.x - x, at.y - y, at.z - z) > 0.42) continue
       this.remove(t)
       return 1
     }
